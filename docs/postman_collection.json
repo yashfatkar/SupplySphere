@@ -1,0 +1,1154 @@
+{
+  "info": {
+    "name": "SupplySphere API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4906/api/v1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Sign in",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set('token', pm.response.json().accessToken)"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "description": "Allowed for: public",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"planner@demo.test\",\"password\":\"Demo@1234\"}"
+        }
+      }
+    },
+    {
+      "name": "Get a new access token using the refresh cookie",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/refresh",
+        "description": "Allowed for: public",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Sign out",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/logout",
+        "description": "Allowed for: public",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "What waits for me today",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/today",
+        "description": "Allowed for: any role",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Suppliers with their prices",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/suppliers",
+        "description": "Allowed for: buyer, planner, finance, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Add a supplier",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/suppliers",
+        "description": "Allowed for: buyer",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Set the unit, price and smallest order of an item",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/suppliers/:id/items",
+        "description": "Allowed for: buyer",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "List orders. Suppliers see only their own. Filter: status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/purchase-orders",
+        "description": "Allowed for: buyer, supplier, warehouse, planner, finance, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "New order. Above your limit it waits for finance",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/purchase-orders",
+        "description": "Allowed for: buyer",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "One order with lines and receipts",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/purchase-orders/:id",
+        "description": "Allowed for: buyer, supplier, warehouse, planner, finance, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "The order as a text message in the style of EDI",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/purchase-orders/:id/message",
+        "description": "Allowed for: buyer, supplier, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Approve or refuse, up to your own limit",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/purchase-orders/:id/decision",
+        "description": "Allowed for: finance",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Cancel before goods arrive",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/purchase-orders/:id/cancel",
+        "description": "Allowed for: buyer",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Promise a date, or decline",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/purchase-orders/:id/answer",
+        "description": "Allowed for: supplier",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Goods receipt. The same delivery note is booked once",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/purchase-orders/:id/receipts",
+        "description": "Allowed for: warehouse",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Answer from the computer of a supplier. Needs an X-Signature header (HMAC SHA-256 of the body)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/webhooks/suppliers",
+        "description": "Allowed for: signed",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Sandbox: play the answer of a supplier",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/sandbox/purchase-orders/:id/answer",
+        "description": "Allowed for: buyer, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "My warehouses with bins and lines",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/warehouses",
+        "description": "Allowed for: buyer, warehouse, planner, quality, finance, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Stock by item and warehouse. Query: search, kind, warehouseId",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/stock",
+        "description": "Allowed for: buyer, warehouse, planner, quality, finance, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Stock as a CSV file",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/stock.csv",
+        "description": "Allowed for: buyer, warehouse, planner, quality, finance, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Move free stock to another bin",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/stock/move",
+        "description": "Allowed for: warehouse",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Book a count. Large differences wait for finance",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/stock/adjust",
+        "description": "Allowed for: warehouse",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Stock corrections. Filter: status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/adjustments",
+        "description": "Allowed for: warehouse, finance, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Accept or refuse a correction",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/adjustments/:id/decision",
+        "description": "Allowed for: finance",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Batches in stock. Query: itemId, status, search",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/batches",
+        "description": "Allowed for: buyer, warehouse, planner, quality, finance, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "One batch: places, ledger, checks, where it came from and where it went",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/batches/:id",
+        "description": "Allowed for: buyer, warehouse, planner, quality, finance, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Stop a released batch. Reservations are taken away",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/batches/:id/hold",
+        "description": "Allowed for: quality",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "What a label means: batch, bin or order",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/scan/:code",
+        "description": "Allowed for: buyer, warehouse, planner, quality, finance, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Items. Query: search, kind",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/items",
+        "description": "Allowed for: buyer, warehouse, planner, quality, finance, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Add an item",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/items",
+        "description": "Allowed for: planner, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "One item with units, checks, suppliers and bills of materials",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/items/:id",
+        "description": "Allowed for: buyer, warehouse, planner, quality, finance, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Add a unit, for example 1 roll = 100 m",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/items/:id/units",
+        "description": "Allowed for: planner, buyer, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Set what quality measures",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/items/:id/checks",
+        "description": "Allowed for: quality, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "New version of a bill of materials (a draft)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/items/:id/boms",
+        "description": "Allowed for: planner",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Use this version from now on",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/boms/:id/activate",
+        "description": "Allowed for: planner",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "List work orders. Filter: status (active = not finished)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/work-orders",
+        "description": "Allowed for: buyer, warehouse, planner, quality, finance, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "New work order",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/work-orders",
+        "description": "Allowed for: planner",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "One work order with materials, batches and output",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/work-orders/:id",
+        "description": "Allowed for: buyer, warehouse, planner, quality, finance, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Reserve all materials, or nothing",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/work-orders/:id/release",
+        "description": "Allowed for: planner",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Look again for missing materials",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/work-orders/:id/reserve",
+        "description": "Allowed for: planner",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Take reserved material out of the stock",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/work-orders/:id/issue",
+        "description": "Allowed for: warehouse",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Bring unused material back",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/work-orders/:id/return",
+        "description": "Allowed for: warehouse",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Book good and scrap pieces. The same requestKey is booked once",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/work-orders/:id/outputs",
+        "description": "Allowed for: planner, warehouse",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "End before all pieces are made",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/work-orders/:id/finish",
+        "description": "Allowed for: planner",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cancel before material is issued",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/work-orders/:id/cancel",
+        "description": "Allowed for: planner",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Stopped lines",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/downtimes",
+        "description": "Allowed for: buyer, warehouse, planner, quality, finance, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "A line has stopped",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/downtimes",
+        "description": "Allowed for: planner, warehouse",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "The line runs again",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/downtimes/:id/end",
+        "description": "Allowed for: planner, warehouse",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "List inspections. Filter: status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/inspections",
+        "description": "Allowed for: buyer, warehouse, planner, quality, finance, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "One inspection with limits and results",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/inspections/:id",
+        "description": "Allowed for: buyer, warehouse, planner, quality, finance, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Enter the measured values. The server decides",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/inspections/:id/result",
+        "description": "Allowed for: quality",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Customer orders. Filter: status (active = not sent)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/orders",
+        "description": "Allowed for: buyer, warehouse, planner, quality, finance, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "New customer order",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/orders",
+        "description": "Allowed for: planner",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Many orders from a CSV file (send the text). Query: warehouseId. All lines or nothing",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/orders/import",
+        "description": "Allowed for: planner",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "One customer order with batches",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/orders/:id",
+        "description": "Allowed for: buyer, warehouse, planner, quality, finance, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Reserve released goods and book the carrier",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/orders/:id/pack",
+        "description": "Allowed for: warehouse",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Give the goods back",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/orders/:id/unpack",
+        "description": "Allowed for: warehouse",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Send the goods",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/orders/:id/send",
+        "description": "Allowed for: warehouse",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cancel an open order",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/orders/:id/cancel",
+        "description": "Allowed for: planner",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "News from the carrier. Needs an X-Signature header (HMAC SHA-256 of the body)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/webhooks/carrier",
+        "description": "Allowed for: signed",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Sandbox: play the delivery",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/sandbox/orders/:id/delivered",
+        "description": "Allowed for: warehouse, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "What to buy and make, forecast, reorder points and line load. Query: warehouseId",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/plan",
+        "description": "Allowed for: planner, buyer, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Suppliers, age of stock, yield, deliveries, stopped lines. Query: days, warehouseId",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/reports",
+        "description": "Allowed for: finance, planner, buyer, admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Orders and parcels that could not be sent",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/jobs/failed",
+        "description": "Allowed for: admin, buyer",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Try again",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/jobs/:id/retry",
+        "description": "Allowed for: admin, buyer",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "List messages",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/notifications",
+        "description": "Allowed for: any role",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Send a failed message again",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/notifications/:id/retry",
+        "description": "Allowed for: admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Compare the stock with the ledger and the reservations",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/stock-check",
+        "description": "Allowed for: admin, finance",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "List users",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/users",
+        "description": "Allowed for: admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Add an account with its warehouses and approval limit",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/admin/users",
+        "description": "Allowed for: admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Block or unblock a user",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/admin/users/:id",
+        "description": "Allowed for: admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Audit history. Query: search",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/audit",
+        "description": "Allowed for: admin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    }
+  ]
+}

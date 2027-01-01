@@ -1,0 +1,14 @@
+# Each part of the business has an owner. Put the real names here when a team works on it.
+# (turn on "Require review from Code Owners" for the main branch)
+/apps/api/migrations/                      @yashfatkar
+# Stock ledger and reservations: every change needs a review
+/apps/api/src/modules/stock.ts             @yashfatkar
+# Purchasing
+/apps/api/src/modules/purchasing.ts        @yashfatkar
+# Production and recipes
+/apps/api/src/modules/production.ts        @yashfatkar
+/apps/api/src/modules/items.ts             @yashfatkar
+/services/planning/                        @yashfatkar
+# Quality and dispatch
+/apps/api/src/modules/quality.ts           @yashfatkar
+/apps/api/src/modules/orders.ts            @yashfatkar

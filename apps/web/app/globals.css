@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+/* Printed stock labels on a grey factory floor: white cards, thick dark rules, narrow sign letters.
+   Colour has one job: green, yellow and red mean the same here as on the tags in a real store. */
+@theme {
+  --color-floor: #e6eaec;
+  --color-panel: #ffffff;
+  --color-ink: #17212b;
+  --color-soft: #55626e;
+  --color-line: #cfd7dc;
+  --color-steel: #1f3342;
+  --color-main: #0b5c8a;
+  --color-main-dark: #084566;
+  --color-go: #1c7a46;
+  --color-hold: #f2c230;
+  --color-stop: #b8281f;
+  --font-sans: "Barlow", system-ui, sans-serif;
+  --font-head: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+@layer base {
+  body { background: var(--color-floor); color: var(--color-ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.5; }
+  h1, h2, h3 { font-family: var(--font-head); font-weight: 600; line-height: 1.15; }
+  :focus-visible { outline: 3px solid var(--color-main); outline-offset: 2px; }
+  td, .num { font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+}
+@media print {
+  header, nav, .no-print { display: none !important; }
+  body { background: #fff; }
+}
